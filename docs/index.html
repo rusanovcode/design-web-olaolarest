@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OLA OLA rest — варианты редизайна сайта</title>
+  <meta name="description" content="Несколько независимых редизайнов сайта ресторана OLA OLA rest (авторская кухня, Тюмень). Это рабочие демо, а не макеты: каждый вариант открывается в браузере, у каждого — превью на планшете и телефоне. Выберите тот, что нравится.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%235A0F1B'/><text x='50' y='63' font-family='ui-serif,Georgia,serif' font-size='52' fill='%23FFF8F1' text-anchor='middle'>&#79;</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand:       #5A0F1B;
+      --brand-ink:   #26140F;
+      --brand-cream: #FFF8F1;
+      --brand-leaf:  #3F7A34;
+      --brand-berry: #D93838;
+      --brand-amber: #C48B27;
+      --brand-mute:  #8B5E5B;
+      --brand-line:  rgba(38, 20, 15, 0.14);
+      --brand-panel: #ffffff;
+      --pad: clamp(16px, 3vw, 32px);
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --brand-cream: #14100D;
+        --brand-panel: #1B1613;
+        --brand-ink:   #F1E7DA;
+        --brand-line:  rgba(255, 248, 241, 0.14);
+        --brand-mute:  #b39d8f;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      color: var(--brand-ink);
+      background: var(--brand-cream);
+      min-height: 100dvh;
+    }
+    header {
+      padding: var(--pad);
+      display: flex; flex-direction: column; gap: 12px;
+      border-bottom: 1px solid var(--brand-line);
+    }
+    .mark {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-weight: 600; letter-spacing: 0.02em;
+    }
+    .mark .dot {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--brand); color: var(--brand-cream);
+      display: grid; place-items: center;
+      font-family: "Fraunces", ui-serif, Georgia, serif; font-size: 22px;
+    }
+    .mark small { color: var(--brand-mute); font-weight: 400; }
+    h1 {
+      font-family: "Fraunces", ui-serif, Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.1;
+      margin: 4px 0 0;
+      max-width: 42ch;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--brand);
+    }
+    .lede {
+      color: var(--brand-mute);
+      font-size: 15px;
+      max-width: 62ch;
+      line-height: 1.55;
+      margin: 0;
+    }
+    .lede-mobile {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 12px 16px;
+      background: color-mix(in oklab, var(--brand-cream), var(--brand-ink) 4%);
+      border: 1px solid var(--brand-line);
+      border-radius: 12px;
+      color: var(--brand-ink);
+      font-size: 14px;
+      max-width: 68ch;
+    }
+    .lede-mobile b { color: var(--brand); }
+    .mobile-emoji { font-size: 20px; line-height: 1; flex-shrink: 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      padding: var(--pad);
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--brand-panel);
+      border: 1px solid var(--brand-line);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      transition:
+        transform 240ms cubic-bezier(0.2, 0.7, 0.2, 1),
+        border-color 240ms ease,
+        box-shadow 240ms ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 60%, rgba(90, 15, 27, 0.04));
+      opacity: 0;
+      transition: opacity 240ms ease;
+      pointer-events: none;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand-ink);
+      box-shadow: 0 12px 30px -18px rgba(38, 20, 15, 0.35);
+    }
+    .card:hover::before { opacity: 1; }
+    .card-shot {
+      display: block;
+      margin: -20px -20px 16px;   /* bleed to the card edges (card padding = 20px) */
+      line-height: 0;
+      border-bottom: 1px solid var(--brand-line);
+    }
+    .card-shot img {
+      width: 100%;
+      height: clamp(150px, 15vw, 190px);   /* fixed thumbnail band; CSS height beats the width/height attrs */
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .card-num {
+      display: flex; align-items: baseline; gap: 10px;
+      margin-bottom: 12px;
+    }
+    .card-num .letter {
+      font-family: "Fraunces", serif;
+      font-size: 32px;
+      font-weight: 500;
+      color: var(--brand);
+      line-height: 1;
+    }
+    .card-num .digit {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--brand-mute);
+      background: color-mix(in oklab, var(--brand-cream), var(--brand-ink) 6%);
+      border: 1px solid var(--brand-line);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .card-title {
+      margin: 0 0 6px;
+      font-family: "Fraunces", serif;
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    .card-ru {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--brand-ink);
+    }
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;   /* flex-column: pin actions to the bottom (equal-height cards) */
+      padding-top: 14px;
+      border-top: 1px dashed var(--brand-line);
+    }
+    /* Primary (PC) spans the full width; tablet + phone pair up on the row below. */
+    .card-actions .btn-primary { grid-column: 1 / -1; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      font: 600 13.5px "Inter", system-ui, sans-serif;
+      text-decoration: none;
+      text-align: center;
+      border: 1px solid transparent;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 160ms cubic-bezier(0.2, 0.7, 0.2, 1),
+                  background-color 160ms ease,
+                  border-color 160ms ease,
+                  color 160ms ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+    .btn-primary {
+      background: var(--brand);
+      color: var(--brand-cream);
+      border-color: var(--brand);
+    }
+    .btn-primary:hover {
+      background: color-mix(in oklab, var(--brand), var(--brand-ink) 20%);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--brand-ink);
+      border-color: var(--brand-line);
+    }
+    .btn-secondary:hover {
+      background: color-mix(in oklab, var(--brand-cream), var(--brand-ink) 6%);
+      border-color: var(--brand-ink);
+    }
+    /* Compact card wrapper: no longer needs the ::before hover gradient */
+    .card::before { display: none !important; }
+    footer {
+      padding: var(--pad);
+      border-top: 1px solid var(--brand-line);
+      color: var(--brand-mute);
+      font-size: 12px;
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;
+    }
+    .kbdrow { display: inline-flex; align-items: center; gap: 6px; }
+    kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      background: color-mix(in oklab, var(--brand-cream), var(--brand-ink) 10%);
+      color: var(--brand-ink);
+      border: 1px solid var(--brand-line);
+      border-bottom-width: 2px;
+      border-radius: 5px;
+      padding: 1px 6px;
+    }
+    /* --- Mobile preview overlay --- */
+    #mp-overlay {
+      position: fixed; inset: 0;
+      z-index: 9999;
+      background: rgba(18, 10, 8, 0.88);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: grid; place-items: center;
+      padding: 24px;
+      animation: mp-fade 220ms ease;
+    }
+    #mp-overlay[hidden] { display: none !important; }
+    #mp-frame {
+      width: 390px; max-width: 100%;
+      height: min(844px, calc(100dvh - 48px));
+      background: #fff;
+      border-radius: 36px;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+    #mp-iframe {
+      width: 100%; height: 100%; border: 0; display: block;
+    }
+    #mp-close {
+      position: fixed; top: 20px; right: 20px;
+      z-index: 10000;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--brand-cream);
+      color: var(--brand);
+      border: 1px solid var(--brand-line);
+      font: 600 13px "Inter", system-ui, sans-serif;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+    }
+    #mp-close[hidden] { display: none !important; }
+    @keyframes mp-fade { from { opacity: 0; } to { opacity: 1; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="mark">
+      <span class="dot">&#79;</span>
+      <span>OLA OLA <small>&middot; 4 варианта дизайна</small></span>
+    </div>
+    <h1>Выберите дизайн, который <em>ваш</em>.</h1>
+    <p class="lede">Несколько независимых редизайнов сайта ресторана OLA OLA rest (авторская кухня, Тюмень). Это рабочие демо, а не макеты: каждый вариант открывается в браузере, у каждого — превью на планшете и телефоне. Выберите тот, что нравится. У каждого варианта три кнопки: <b>«На компьютере»</b> открывает полный сайт, <b>«На планшете»</b> и <b>«На телефоне»</b> показывают вариант в размере планшета и телефона прямо на этой странице.</p>
+  </header>
+
+  <main class="grid">
+
+      <div class="card" data-key="1">
+        <a class="card-shot" href="./v1/" tabindex="-1" aria-hidden="true"><img src="./v1/_thumb.jpg" alt="" loading="lazy" width="1200" height="760"></a>
+        <div class="card-num">
+          <span class="letter">A</span>
+          <span class="digit">1</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Design System</h2>
+          <p class="card-ru">Тёплый и понятный. Песочная палитра, крупные фото блюд, удобное меню с фильтрами по разделам и по вкусу (рыба, мясо, вег, острое), кнопка брони всегда под рукой. Ощущение современного авторского ресторана, которому доверяешь.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="./v1/">
+            <span aria-hidden="true">🖥️</span>
+            <span>На&nbsp;компьютере</span>
+          </a>
+          <button type="button" class="btn btn-secondary" data-preview="./v1/" data-w="820" data-h="1180" aria-label="Открыть Design System в размере планшета">
+            <span aria-hidden="true">▭</span>
+            <span>На&nbsp;планшете</span>
+          </button>
+          <button type="button" class="btn btn-secondary" data-preview="./v1/" data-w="390" data-h="844" aria-label="Открыть Design System в размере телефона">
+            <span aria-hidden="true">📱</span>
+            <span>На&nbsp;телефоне</span>
+          </button>
+        </div>
+      </div>
+      <div class="card" data-key="2">
+        <a class="card-shot" href="./v2/" tabindex="-1" aria-hidden="true"><img src="./v2/_thumb.jpg" alt="" loading="lazy" width="1200" height="760"></a>
+        <div class="card-num">
+          <span class="letter">B</span>
+          <span class="digit">2</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Brand Code</h2>
+          <p class="card-ru">Гастрономический гид. Дизайн на токенах: аккуратная сетка, у каждого блюда — вес, цена и состав аккуратными подписями, редакторская типографика. Меню как выверенный путеводитель по вкусу.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="./v2/">
+            <span aria-hidden="true">🖥️</span>
+            <span>На&nbsp;компьютере</span>
+          </a>
+          <button type="button" class="btn btn-secondary" data-preview="./v2/" data-w="820" data-h="1180" aria-label="Открыть Brand Code в размере планшета">
+            <span aria-hidden="true">▭</span>
+            <span>На&nbsp;планшете</span>
+          </button>
+          <button type="button" class="btn btn-secondary" data-preview="./v2/" data-w="390" data-h="844" aria-label="Открыть Brand Code в размере телефона">
+            <span aria-hidden="true">📱</span>
+            <span>На&nbsp;телефоне</span>
+          </button>
+        </div>
+      </div>
+      <div class="card" data-key="4">
+        <a class="card-shot" href="./v4/" tabindex="-1" aria-hidden="true"><img src="./v4/_thumb.jpg" alt="" loading="lazy" width="1200" height="760"></a>
+        <div class="card-num">
+          <span class="letter">D</span>
+          <span class="digit">4</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Taste × Motion</h2>
+          <p class="card-ru">Кинематографичный. Тёмный зал при свечах: блюда и легенда «Матери Ала» оживают при прокрутке, мягкие плавные переходы, парящие фото. Атмосфера вечера в ресторане.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="./v4/">
+            <span aria-hidden="true">🖥️</span>
+            <span>На&nbsp;компьютере</span>
+          </a>
+          <button type="button" class="btn btn-secondary" data-preview="./v4/" data-w="820" data-h="1180" aria-label="Открыть Taste × Motion в размере планшета">
+            <span aria-hidden="true">▭</span>
+            <span>На&nbsp;планшете</span>
+          </button>
+          <button type="button" class="btn btn-secondary" data-preview="./v4/" data-w="390" data-h="844" aria-label="Открыть Taste × Motion в размере телефона">
+            <span aria-hidden="true">📱</span>
+            <span>На&nbsp;телефоне</span>
+          </button>
+        </div>
+      </div>
+      <div class="card" data-key="6">
+        <a class="card-shot" href="./v6/" tabindex="-1" aria-hidden="true"><img src="./v6/_thumb.jpg" alt="" loading="lazy" width="1200" height="760"></a>
+        <div class="card-num">
+          <span class="letter">F</span>
+          <span class="digit">6</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Freehand</h2>
+          <p class="card-ru">Свободный, с характером. Меню как «Атлас легенд OLA OLA»: разделы-главы (Истоки, Дары, Племя, Огонь, Вода, Награда), первобытная эстетика костра и охоты, «Мать Ала» открывает атлас. Смелая типографика и своя навигация-экспедиция.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="./v6/">
+            <span aria-hidden="true">🖥️</span>
+            <span>На&nbsp;компьютере</span>
+          </a>
+          <button type="button" class="btn btn-secondary" data-preview="./v6/" data-w="820" data-h="1180" aria-label="Открыть Freehand в размере планшета">
+            <span aria-hidden="true">▭</span>
+            <span>На&nbsp;планшете</span>
+          </button>
+          <button type="button" class="btn btn-secondary" data-preview="./v6/" data-w="390" data-h="844" aria-label="Открыть Freehand в размере телефона">
+            <span aria-hidden="true">📱</span>
+            <span>На&nbsp;телефоне</span>
+          </button>
+        </div>
+      </div>
+  </main>
+
+  <footer>
+    <div>OLA OLA &middot; 4 варианта &middot; GitHub Pages</div>
+    <div class="kbdrow">клавиши <kbd>1</kbd>&ndash;<kbd>6</kbd> &middot; <kbd>Shift</kbd>+<kbd>1</kbd>&ndash;<kbd>6</kbd> — телефон &middot; <kbd>Alt</kbd>+<kbd>1</kbd>&ndash;<kbd>6</kbd> — планшет &middot; <kbd>Esc</kbd> — закрыть</div>
+  </footer>
+
+  <div id="mp-overlay" hidden aria-hidden="true">
+    <div id="mp-frame">
+      <iframe id="mp-iframe" title="Превью варианта" loading="eager"></iframe>
+    </div>
+  </div>
+  <button type="button" id="mp-close" hidden aria-label="Закрыть превью">✕ Закрыть</button>
+
+  <script>
+    // --- Device preview overlay (phone + tablet, one overlay, size set per button) ---
+    const overlay = document.getElementById("mp-overlay");
+    const frame   = document.getElementById("mp-frame");
+    const iframe  = document.getElementById("mp-iframe");
+    const closer  = document.getElementById("mp-close");
+
+    function openPreview(url, w, h) {
+      frame.style.width  = "min(" + w + "px, 100%)";
+      frame.style.height = "min(" + h + "px, calc(100dvh - 48px))";
+      frame.style.borderRadius = (w >= 700 ? "22px" : "36px");
+      iframe.src = url;
+      overlay.hidden = false;
+      closer.hidden = false;
+      overlay.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+    function closePreview() {
+      overlay.hidden = true;
+      closer.hidden = true;
+      overlay.setAttribute("aria-hidden", "true");
+      iframe.src = "about:blank";
+      document.body.style.overflow = "";
+    }
+    document.querySelectorAll("[data-preview]").forEach((btn) => {
+      btn.addEventListener("click", () => openPreview(
+        btn.dataset.preview, +btn.dataset.w, +btn.dataset.h));
+    });
+    closer.addEventListener("click", closePreview);
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closePreview();
+    });
+
+    // --- Keyboard shortcuts ---
+    // 1..6 -> open PC version; Shift+1..6 -> phone preview; Alt+1..6 -> tablet preview; Esc -> close
+    window.addEventListener("keydown", (e) => {
+      if (e.metaKey || e.ctrlKey) return;
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (e.key === "Escape") { closePreview(); return; }
+      if (/^[1-6]$/.test(e.key)) {
+        const card = document.querySelector(`.card[data-key="${e.key}"]`);
+        if (!card) return;
+        if (e.altKey) {
+          const t = card.querySelector('[data-w="820"]');
+          if (t) openPreview(t.dataset.preview, +t.dataset.w, +t.dataset.h);
+        } else if (e.shiftKey) {
+          const m = card.querySelector('[data-w="390"]');
+          if (m) openPreview(m.dataset.preview, +m.dataset.w, +m.dataset.h);
+        } else {
+          const link = card.querySelector(".btn-primary");
+          if (link) window.location.href = link.getAttribute("href");
+        }
+        e.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>
